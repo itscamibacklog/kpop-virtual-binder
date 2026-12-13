@@ -48,7 +48,7 @@ npm run preview   # prueba la versión compilada
 
 El **código** se publica bajo licencia [MIT](LICENSE): puedes usarlo, copiarlo y modificarlo, conservando el aviso de copyright.
 
-Los **stickers** de `public/deco/` son de uso libre. Si tienes dudas sobre algún sticker o quieres que se retire, abre un *issue*.
+Los **stickers** de `public/deco/` son de uso libre. Algunos muestran marcas o personajes de terceros (por ejemplo Hello Kitty, My Melody, Coca-Cola, Spider-Man, Canon o Kewpie): pertenecen a sus respectivos dueños y aparecen solo como decoración, sin ninguna relación con ellos. Si eres titular de algún derecho o tienes dudas sobre un sticker y quieres que se retire, abre un *issue* y se quita.
 
 ---
 
