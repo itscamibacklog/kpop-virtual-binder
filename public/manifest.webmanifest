@@ -1,0 +1,16 @@
+{
+  "name": "K-pop Virtual Binder",
+  "short_name": "K-pop Binder",
+  "description": "Tu binder virtual de photocards de K-pop: se guarda en tu dispositivo y funciona sin conexión.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7fa",
+  "theme_color": "#fde8f0",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

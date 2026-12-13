@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Binder · Wireframes v1</title>
+<style>
+  :root{--ink:#3b3b3f;--mute:#8a8a92;--line:#c9c9d1;--bg:#f4f3f6;--card:#fff;--accent:#f2a7c3;--accent-soft:#fde8f0;}
+  *{box-sizing:border-box}
+  body{margin:0;padding:32px 24px 64px;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+  h1{margin:0 0 4px;font-size:24px}
+  .sub{color:var(--mute);margin:0 0 28px}
+  h2{font-size:15px;margin:36px 0 12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+  .flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .flow i{color:var(--mute);font-style:normal}
+  .row{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+  figure{margin:0;width:268px}
+  figcaption{margin-top:10px;font-size:12.5px;color:var(--mute)}
+  figcaption b{color:var(--ink);display:block;font-size:13.5px;margin-bottom:2px}
+  .phone{width:268px;height:540px;background:var(--card);border:2px solid var(--ink);border-radius:26px;padding:14px 12px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);min-height:20px}
+  .ttl{font-weight:700;font-size:16px;text-align:center}
+  .btn{border:1.5px solid var(--ink);border-radius:999px;padding:8px 12px;text-align:center;font-size:13px;font-weight:600}
+  .btn.p{background:var(--accent);border-color:var(--accent);color:#4a1f33}
+  .btn.s{border-color:var(--line);color:var(--mute);font-weight:500}
+  .ph{background:repeating-linear-gradient(45deg,#ececf1,#ececf1 6px,#f6f6f9 6px,#f6f6f9 12px);border:1.5px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:11px;text-align:center}
+  .sw{display:flex;gap:8px;flex-wrap:wrap}
+  .sw b{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:block}
+  .sw b.on{outline:2.5px solid var(--ink);outline-offset:2px}
+  .sw b.tr{background:conic-gradient(#e6e6ea 25%,#fff 0 50%,#e6e6ea 0 75%,#fff 0) 0 0/10px 10px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border-radius:999px;padding:2px 10px;font-size:11px;background:var(--accent-soft);color:#7a3a55;border:1px solid #f5cfdf}
+  .chip.b{background:#e6f0fb;border-color:#cfe0f3;color:#3b5a7d}
+  .chip.g{background:#e8f5ec;border-color:#cfe8d7;color:#3d6b4c}
+  .chip.add{background:transparent;border-style:dashed;color:var(--mute)}
+  .lbl{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+  .grow{flex:1}
+  .nav{display:flex;justify-content:space-around;border-top:1px solid var(--line);padding-top:8px;font-size:11px;color:var(--mute);text-align:center}
+  .nav div b{display:block;width:26px;height:26px;border:1.5px solid var(--line);border-radius:8px;margin:0 auto 2px}
+  /* pocket pages */
+  .page{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:
+      conic-gradient(#f0f0f4 25%,#fff 0 50%,#f0f0f4 0 75%,#fff 0) 0 0/12px 12px}
+  .slot{aspect-ratio:55/85;border:1.5px solid var(--ink);border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center;background:#fff}
+  .slot.full{background:repeating-linear-gradient(45deg,#ececf1,#ececf1 6px,#f6f6f9 6px,#f6f6f9 12px);color:var(--mute);font-size:10px}
+  .slot.empty{border-style:dashed;border-color:var(--line);color:var(--mute);font-size:20px}
+  .slot .tag{position:absolute;bottom:4px;left:4px;font-size:9px;background:var(--accent-soft);border:1px solid #f5cfdf;color:#7a3a55;border-radius:999px;padding:0 6px}
+  .deco{position:absolute;font-size:18px}
+  .cover{border:2px solid var(--ink);border-radius:6px 14px 14px 6px;background:var(--accent-soft);position:relative;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
+  .cover::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.18)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--ink);border-radius:20px 20px 0 0;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+  .sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 2px}
+  .dim{position:absolute;inset:0;background:rgba(40,40,50,.28)}
+  .modal{position:absolute;left:14px;right:14px;top:90px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:9px}
+  .prog{height:8px;background:#ececf1;border-radius:4px;overflow:hidden}
+  .prog i{display:block;height:100%;width:62%;background:var(--accent)}
+  .desktop{width:880px;max-width:100%;height:500px;background:var(--card);border:2px solid var(--ink);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+  .dbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+  .dbody{flex:1;display:flex;gap:16px;padding:16px}
+  .side{width:170px;display:flex;flex-direction:column;gap:10px}
+  .spread{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;position:relative}
+  .spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(0,0,0,.2)}
+  .spread .page{border:none;border-radius:0}
+  .notes{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;max-width:880px}
+  .notes li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<h1>Virtual Binder · Wireframes v1</h1>
+<p class="sub">Baja fidelidad, mobile first. Páginas de 4 bolsillos (2x2), un binder por persona, guardado automático. Sin colores finales: el rosa solo marca la acción principal.</p>
+
+<h2>Recorrido principal</h2>
+<div class="flow">
+  <span>1 Aviso + elegir portada</span><i>→</i><span>2 Binder cerrado</span><i>→</i><span>3 Abrir y ver páginas</span><i>→</i>
+  <span>4 Añadir card</span><i>→</i><span>5 Detalle y etiquetas</span><i>→</i><span>6 Personalizar</span><i>→</i><span>7 Compartir / respaldo</span>
+</div>
+
+<h2>Móvil</h2>
+<div class="row">
+
+  <!-- 1 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>Paso 1 de 1</span><span></span></div>
+      <div class="ttl">Elige tu portada</div>
+      <div class="cover grow" style="max-height:210px"><div>Mi binder<br><small style="font-weight:400;color:var(--mute)">vista previa</small></div></div>
+      <div class="lbl">Color</div>
+      <div class="sw"><b style="background:#fde8f0" class="on"></b><b style="background:#e6f0fb"></b><b style="background:#e8f5ec"></b><b style="background:#fff3d6"></b><b style="background:#ece4f8"></b><b style="background:#f3f3f5"></b></div>
+      <div class="lbl">Estilo</div>
+      <div class="chips"><span class="chip">Liso</span><span class="chip b">Puntos</span><span class="chip b">Corazones</span><span class="chip b">Estrellas</span></div>
+      <div class="ph" style="height:34px;justify-content:flex-start;padding-left:10px">Título (ej. “Mi bias era”)</div>
+      <div class="btn p">Crear mi binder</div>
+    </div>
+    <figcaption><b>1 · Elegir portada</b>Primer paso de la primera vez. Lo primero que elige es la portada. Los fondos de página no se eligen aquí (son transparentes).</figcaption>
+  </figure>
+
+  <!-- 1b aviso -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span></span><span></span></div>
+      <div class="cover" style="height:120px;opacity:.5">Mi binder</div>
+      <div class="dim"></div>
+      <div class="modal">
+        <div class="ttl" style="font-size:15px">Antes de empezar</div>
+        <div style="font-size:11.5px;color:var(--mute)">Virtual Binder es una herramienta personal para organizar tus photocards. No alojamos ni distribuimos imágenes de artistas. Lo que subes se guarda solo en tu dispositivo y eres responsable de usar imágenes que tengas derecho a usar. No estamos afiliados a ningún artista ni agencia.</div>
+        <div style="font-size:11.5px;color:var(--mute)">Tu binder vive en este dispositivo. Haz un respaldo de vez en cuando y agrega la app a tu pantalla de inicio.</div>
+        <div class="btn p">Entendido</div>
+        <div style="text-align:center;font-size:11px;color:var(--mute)">Aviso completo · Privacidad</div>
+      </div>
+    </div>
+    <figcaption><b>1b · Aviso y guardado local</b>Aparece una sola vez, antes de crear. Una línea sobre el aviso legal y otra sobre dónde se guarda y el respaldo.</figcaption>
+  </figure>
+
+  <!-- 2 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>Guardado ✓</span><span>⋯</span></div>
+      <div class="cover grow" style="margin:6px 14px"><div style="font-size:20px">Mi bias era<br><small style="font-weight:400;color:var(--mute)">38 cards · 10 páginas</small></div></div>
+      <div class="btn p">Abrir binder</div>
+      <div class="btn s">Compartir recorrido</div>
+      <div class="nav"><div><b></b>Respaldo</div><div><b></b>Portada</div><div><b></b>Ayuda</div></div>
+    </div>
+    <figcaption><b>2 · Binder cerrado (inicio)</b>Pantalla a la que vuelve siempre. Un solo binder, sin lista. Conteo de cards y páginas. “Portada” permite cambiar color, estilo y título.</figcaption>
+  </figure>
+
+  <!-- 3 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>← Portada</span><span>Guardado ✓</span></div>
+      <div class="top" style="justify-content:center;gap:18px;color:var(--ink);font-weight:600"><span>‹</span><span>Página 3 / 10</span><span>›</span></div>
+      <div class="page grow">
+        <div class="slot full">card<span class="tag">Era 1</span></div>
+        <div class="slot full">card<span class="tag">Miembro A</span></div>
+        <div class="slot full">card</div>
+        <div class="slot empty">+</div>
+        <span class="deco" style="right:10px;top:8px">🎀</span>
+      </div>
+      <div class="chips" style="justify-content:center"><span class="chip">Todas</span><span class="chip b">Era 1</span><span class="chip g">Miembro A</span><span class="chip add">+ etiqueta</span></div>
+      <div class="nav"><div><b></b>+ Card</div><div><b></b>Fondo</div><div><b></b>Adornos</div><div><b></b>Páginas</div><div><b></b>Compartir</div></div>
+    </div>
+    <figcaption><b>3 · Página (móvil)</b>Una cara a la vez con 4 bolsillos, deslizar o flechas para pasar hoja. Bolsillo vacío con “+”. Chips de etiqueta para resaltar o filtrar. Fondo transparente se ve como cuadrícula.</figcaption>
+  </figure>
+
+  <!-- 4 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>← Página 3</span><span>Guardado ✓</span></div>
+      <div class="page" style="height:150px;opacity:.5"><div class="slot full"></div><div class="slot full"></div></div>
+      <div class="dim"></div>
+      <div class="sheet" style="top:96px">
+        <div class="grab"></div>
+        <div class="ttl" style="font-size:15px">Añadir card</div>
+        <div class="ph" style="height:78px">Arrastra aquí, pega (Ctrl+V) o</div>
+        <div class="btn">Subir archivo</div>
+        <div class="ph" style="height:96px;aspect-ratio:auto">Recorte 55×85 · arrastra para encuadrar</div>
+        <div style="font-size:11px;color:var(--mute)">Zoom ▭▭▭●▭▭</div>
+        <div class="chips"><span class="chip">Era 1</span><span class="chip g">Miembro A</span><span class="chip add">+ etiqueta</span></div>
+        <div class="btn p">Guardar en bolsillo 4</div>
+      </div>
+    </div>
+    <figcaption><b>4 · Añadir card</b>Se abre al tocar un bolsillo vacío o “+ Card”. Tres vías: arrastrar, pegar, subir archivo (sin URL). Recorte con proporción fija y etiquetas opcionales.</figcaption>
+  </figure>
+
+  <!-- 5 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>← Volver</span><span>⋯</span></div>
+      <div class="slot full" style="width:130px;margin:0 auto;font-size:11px">card grande</div>
+      <div class="lbl">Etiquetas</div>
+      <div class="chips"><span class="chip">Era 1</span><span class="chip g">Miembro A</span><span class="chip add">+ etiqueta</span></div>
+      <div class="lbl">Colores de etiqueta</div>
+      <div class="sw"><b style="background:#fde8f0"></b><b style="background:#e6f0fb"></b><b style="background:#e8f5ec"></b><b style="background:#fff3d6"></b><b style="background:#ece4f8"></b></div>
+      <div class="grow"></div>
+      <div class="btn">Mover a otro bolsillo</div>
+      <div class="btn s">Quitar del binder</div>
+    </div>
+    <figcaption><b>5 · Detalle de card</b>Se abre al tocar una card. Etiquetas pequeñas y pastel. Mover o quitar (con confirmación al quitar).</figcaption>
+  </figure>
+
+  <!-- 6 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>← Página 3</span><span>Guardado ✓</span></div>
+      <div class="page" style="height:160px;opacity:.55"><div class="slot full"></div><div class="slot full"></div></div>
+      <div class="sheet" style="top:150px">
+        <div class="grab"></div>
+        <div class="ttl" style="font-size:15px">Personalizar</div>
+        <div class="lbl">Fondo de la página</div>
+        <div class="sw"><b class="tr on"></b><b style="background:#fde8f0"></b><b style="background:#e6f0fb"></b><b style="background:#fff3d6"></b><b style="background:#ece4f8"></b></div>
+        <div class="lbl">Bolsillos</div>
+        <div class="sw"><b class="tr on"></b><b style="background:#fff"></b><b style="background:#fde8f0"></b><b style="background:#e8f5ec"></b></div>
+        <div class="lbl">Adornos (toca para añadir)</div>
+        <div class="chips" style="font-size:20px;gap:10px"><span>🎀</span><span>⭐</span><span>💗</span><span>🌸</span><span>✨</span><span>🍓</span><span>🪽</span></div>
+        <div class="btn s">Aplicar a todas las páginas</div>
+      </div>
+    </div>
+    <figcaption><b>6 · Personalizar</b>Transparente es la primera opción y viene seleccionada. Adornos se colocan sobre la página y se mueven, escalan o borran con el dedo.</figcaption>
+  </figure>
+
+  <!-- 7 -->
+  <figure>
+    <div class="phone">
+      <div class="top"><span>← Volver</span><span></span></div>
+      <div class="ttl">Compartir</div>
+      <div class="lbl">Video del recorrido</div>
+      <div class="chips"><span class="chip">Vertical 9:16</span><span class="chip b">Horizontal 16:9</span></div>
+      <div class="ph" style="height:120px">Vista previa: portada → hoja por hoja</div>
+      <div class="btn p">Crear video</div>
+      <div class="prog"><i></i></div>
+      <div style="font-size:11px;color:var(--mute)">Grabando página 6 de 10… no cierres esta pantalla.</div>
+      <div class="btn">Guardar esta página como imagen</div>
+      <div class="lbl">Respaldo</div>
+      <div style="display:flex;gap:8px"><div class="btn s grow">Exportar</div><div class="btn s grow">Importar</div></div>
+    </div>
+    <figcaption><b>7 · Compartir y respaldo</b>Video hoja por hoja, con progreso. Mientras se graba, la pantalla se queda abierta. Imagen por página. Exportar/importar respaldo como seguro.</figcaption>
+  </figure>
+
+</div>
+
+<h2>Escritorio</h2>
+<div class="row">
+  <figure style="width:880px;max-width:100%">
+    <div class="desktop">
+      <div class="dbar"><b style="color:var(--ink)">Virtual Binder</b><span>Páginas 3–4 de 10 · Guardado ✓</span><span>Compartir</span></div>
+      <div class="dbody">
+        <div class="side">
+          <div class="btn p">+ Añadir card</div>
+          <div class="lbl">Etiquetas</div>
+          <div class="chips"><span class="chip">Todas</span><span class="chip b">Era 1</span><span class="chip g">Miembro A</span><span class="chip">Era 2</span></div>
+          <div class="lbl">Fondo</div>
+          <div class="sw"><b class="tr on"></b><b style="background:#fde8f0"></b><b style="background:#e6f0fb"></b></div>
+          <div class="lbl">Adornos</div>
+          <div class="chips" style="font-size:18px"><span>🎀</span><span>⭐</span><span>💗</span><span>🌸</span></div>
+          <div class="grow"></div>
+          <div class="btn s">Páginas</div>
+        </div>
+        <div class="spread">
+          <div class="page"><div class="slot full">card<span class="tag">Era 1</span></div><div class="slot full">card</div><div class="slot full">card</div><div class="slot empty">+</div></div>
+          <div class="page"><div class="slot full">card</div><div class="slot empty">+</div><div class="slot empty">+</div><div class="slot empty">+</div><span class="deco" style="right:14px;top:10px">🌸</span></div>
+        </div>
+      </div>
+    </div>
+    <figcaption><b>Libro abierto (escritorio)</b>Dos páginas = 8 bolsillos. Barra lateral con añadir, etiquetas, fondo y adornos. Arrastrar y soltar cards entre bolsillos y entre páginas.</figcaption>
+  </figure>
+</div>
+
+<div class="notes">
+  <b>Decisiones que muestran estos wireframes (confírmalas o cámbialas)</b>
+  <ol>
+    <li>Un solo binder: no hay lista de binders; “Binder cerrado” es el inicio.</li>
+    <li>Móvil muestra una página a la vez; escritorio y tablet muestran el libro abierto.</li>
+    <li>Fondos y bolsillos transparentes por defecto; solo la portada tiene color obligatorio.</li>
+    <li>Etiquetas como chips pequeños pastel, creadas por la usuaria; filtro en la barra bajo la página.</li>
+    <li>Sin botón de guardar: indicador “Guardado ✓”.</li>
+    <li>Video del recorrido en Compartir, con progreso; imagen por página como extra.</li>
+    <li>Aviso legal y recordatorio de respaldo en la primera visita, una sola vez.</li>
+  </ol>
+</div>
+
+</body>
+</html>

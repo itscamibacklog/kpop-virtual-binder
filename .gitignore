@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+*.log
+.vercel
+
+# Copias de seguridad del binder de la autora: contienen fotos personales. Nunca se suben.
+respaldos/
+
+# Herramientas locales de Claude (skills de terceros, configuración)
+.claude/
